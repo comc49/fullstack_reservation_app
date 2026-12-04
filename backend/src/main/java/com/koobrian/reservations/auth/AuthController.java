@@ -42,9 +42,9 @@ public class AuthController {
         SignInResult result = authService.signInWithGoogle(request.idToken());
 
         ResponseCookie refreshCookie = ResponseCookie.from(REFRESH_COOKIE_NAME, result.refreshToken())
-            .httpOnly(________)              // blank A: can JavaScript read it?
-            .secure(________)                // blank B: HTTPS only?
-            .sameSite("________")            // blank C: sent when another site starts the request?
+            .httpOnly(true)              // blank A: can JavaScript read it?
+            .secure(true)                // blank B: HTTPS only?
+            .sameSite("Strict")            // blank C: sent when another site starts the request?
             .path("/v1/auth")                // only sent to /v1/auth/... (refresh and logout)
             .maxAge(Duration.between(Instant.now(), result.refreshExpiresAt()))
             .build();
